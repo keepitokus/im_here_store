@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
-import { ArrowRight } from "lucide-react";
+import { ChooseGiftLink } from "../ChooseGiftLink/ChooseGiftLink";
 import styles from "./ClosingCta.module.css";
 
 export function ClosingCta() {
@@ -18,19 +17,7 @@ export function ClosingCta() {
           который сохранит ваши самые тёплые слова.
         </p>
         <div className={styles.actions}>
-          <Link
-            href="/catalog"
-            className={styles.catalogLink}
-          >
-            <span className={styles.noWrap}>Выбрать подарок</span>
-            <ArrowRight className={styles.arrow} />
-          </Link>
-          <Link
-            href="/demo/love-story"
-            className={styles.exampleLink}
-          >
-            Смотреть демо
-          </Link>
+          <ChooseGiftLink />
         </div>
       </div>
     </section>

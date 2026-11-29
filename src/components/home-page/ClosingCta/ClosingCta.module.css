@@ -25,24 +25,5 @@
 }
 
 .actions {
-  @apply mx-auto flex w-full max-w-md flex-col justify-center gap-3 pt-2;
-  @apply sm:max-w-none sm:flex-row;
-}
-
-.catalogLink {
-  @apply inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F7F2E9] px-8 text-base font-medium text-[#1F3042];
-  @apply hover:bg-white sm:w-auto;
-}
-
-.noWrap {
-  @apply whitespace-nowrap;
-}
-
-.arrow {
-  @apply h-4 w-4 shrink-0;
-}
-
-.exampleLink {
-  @apply inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#F7F2E9]/45 px-7 text-base font-medium text-[#F7F2E9];
-  @apply hover:bg-white/10 sm:w-auto;
+  @apply mx-auto flex w-full max-w-md justify-center pt-2;
 }

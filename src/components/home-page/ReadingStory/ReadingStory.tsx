@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { ChooseGiftLink } from "../ChooseGiftLink/ChooseGiftLink";
 import styles from "./ReadingStory.module.css";
 
 export function ReadingStory() {
@@ -32,18 +32,7 @@ export function ReadingStory() {
                 сохранить себе.
               </p>
               <div className={styles.actions}>
-                <Link
-                  href="/catalog"
-                  className={styles.catalogLink}
-                >
-                  Выбрать подарок
-                </Link>
-                <Link
-                  href="/demo/mother-thanks"
-                  className={styles.exampleLink}
-                >
-                  Смотреть демо
-                </Link>
+                <ChooseGiftLink />
               </div>
             </div>
           </div>
