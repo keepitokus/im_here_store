@@ -456,7 +456,7 @@ export function CinematicDemo({
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
-              href={`/gifts/${slug}`}
+              href={`/demo/about/${slug}`}
               className="inline-flex min-h-11 items-center rounded-full border border-[#1F3042]/30 px-4 text-sm font-medium text-[#1F3042] hover:bg-[#EFE7DA]"
             >
               О подарке
@@ -479,7 +479,7 @@ export function CinematicDemo({
             return (
               <Link
                 key={item.slug}
-                href={`/demo/${item.slug}`}
+                href={`/demo/demo-book/${item.slug}`}
                 className={`rounded-full px-4 py-1.5 font-medium transition-colors ${
                   active
                     ? "bg-[#1F3042] text-[#F7F2E9]"

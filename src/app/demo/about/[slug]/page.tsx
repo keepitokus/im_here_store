@@ -95,7 +95,7 @@ export default async function GiftProductPage({
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href={`/demo/${product.slug}`}
+                  href={`/demo/demo-book/${product.slug}`}
                   className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#1F3042] bg-[#FFFDF8] px-6 text-base font-medium text-[#1F3042] hover:bg-[#F7F2E9]"
                 >
                   <BookOpen className="h-4 w-4" />
@@ -130,7 +130,7 @@ export default async function GiftProductPage({
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE0D2] pt-3 text-sm text-[#4E5D6C]">
                     <span>{sample.characterSummary}</span>
                     <Link
-                      href={`/demo/${product.slug}`}
+                      href={`/demo/demo-book/${product.slug}`}
                       className="font-medium text-[#1F3042] underline decoration-[#B99273] underline-offset-4"
                     >
                       Листать все 8 разворотов →
@@ -286,7 +286,7 @@ export default async function GiftProductPage({
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <Link
-                  href={`/demo/${product.slug}`}
+                  href={`/demo/demo-book/${product.slug}`}
                   className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#1F3042] bg-[#FFFDF8] px-6 text-base font-medium text-[#1F3042] sm:w-auto"
                 >
                   Посмотреть пример

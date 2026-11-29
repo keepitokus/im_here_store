@@ -1,0 +1,60 @@
+@reference "tailwindcss";
+
+.title {
+  @apply mb-8 text-4xl sm:text-5xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.cards {
+  @apply grid gap-6 md:grid-cols-2;
+}
+
+.card {
+  @apply flex flex-col overflow-hidden rounded-2xl border border-[#DFD2C0] bg-[#FFFDF8];
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A3E4A];
+}
+
+.photo {
+  @apply relative aspect-[4/3] overflow-hidden;
+}
+
+.image {
+  @apply object-cover motion-safe:transition-transform motion-safe:duration-300;
+}
+
+.content {
+  @apply flex flex-1 flex-col gap-5 p-6 sm:p-8;
+}
+
+.summary {
+  @apply space-y-3;
+}
+
+.cardTitle {
+  @apply text-3xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.description {
+  @apply leading-relaxed text-[#3E4C5C];
+}
+
+.action {
+  @apply mt-auto inline-flex min-h-11 items-center self-start rounded-full border border-[#1F3042]/35 px-5 py-2 text-sm font-medium text-[#1F3042];
+}
+
+.card:focus-visible .action {
+  background: #efe7da;
+}
+
+@media (hover: hover) {
+  .card:hover .action {
+    background: #efe7da;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .image {
+    scale: 1.05;
+  }
+}

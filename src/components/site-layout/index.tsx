@@ -52,22 +52,22 @@ export function SiteFooter() {
           </p>
           <ul className="space-y-2.5 text-base">
             <li>
-              <Link href="/gifts/mother-thanks" className="hover:text-[#7A3E4A] transition-colors">
+              <Link href="/demo/about/mother-thanks" className="hover:text-[#7A3E4A] transition-colors">
                 «Мама, спасибо» — 5 990 ₽
               </Link>
             </li>
             <li>
-              <Link href="/gifts/love-story" className="hover:text-[#7A3E4A] transition-colors">
+              <Link href="/demo/about/love-story" className="hover:text-[#7A3E4A] transition-colors">
                 «Наша история» — 4 990 ₽
               </Link>
             </li>
             <li>
-              <Link href="/gifts/your-day" className="hover:text-[#7A3E4A] transition-colors">
+              <Link href="/demo/about/your-day" className="hover:text-[#7A3E4A] transition-colors">
                 «Твой день» — 5 990 ₽
               </Link>
             </li>
             <li>
-              <Link href="/gifts/first-year" className="hover:text-[#7A3E4A] transition-colors">
+              <Link href="/demo/about/first-year" className="hover:text-[#7A3E4A] transition-colors">
                 «Мой первый год» — 4 990 ₽
               </Link>
             </li>
