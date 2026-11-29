@@ -17,6 +17,19 @@
   --sage-wash: #f3f6f2;
   --background: var(--ivory);
   --foreground: var(--ink);
+  --site-header-height: calc(4.25rem + 1px);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --site-header-height: calc(4.5rem + 1px);
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --site-header-height: calc(5.5rem + 1px);
+  }
 }
 
 *,
@@ -26,11 +39,7 @@
 }
 
 html {
-  scroll-padding-top: 92px;
-}
-
-[id] {
-  scroll-margin-top: 92px;
+  scroll-padding-top: var(--site-header-height);
 }
 
 h1,

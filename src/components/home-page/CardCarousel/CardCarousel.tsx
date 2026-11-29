@@ -98,30 +98,28 @@ export function CardCarousel({ children, desktopColumns, previousLabel, nextLabe
       >
         {children}
       </div>
-      {(canGoBack || canGoForward) && (
-        <div className={styles.controls}>
-          <button
-            type="button"
-            className={styles.button}
-            aria-label={previousLabel}
-            aria-controls={trackId}
-            aria-disabled={!canGoBack}
-            onClick={() => canGoBack && move(-1)}
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.button}
-            aria-label={nextLabel}
-            aria-controls={trackId}
-            aria-disabled={!canGoForward}
-            onClick={() => canGoForward && move(1)}
-          >
-            <ChevronRight size={20} aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      <div className={styles.controls} data-scrollable={canGoBack || canGoForward}>
+        <button
+          type="button"
+          className={styles.button}
+          aria-label={previousLabel}
+          aria-controls={trackId}
+          aria-disabled={!canGoBack}
+          onClick={() => canGoBack && move(-1)}
+        >
+          <ChevronLeft size={20} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={styles.button}
+          aria-label={nextLabel}
+          aria-controls={trackId}
+          aria-disabled={!canGoForward}
+          onClick={() => canGoForward && move(1)}
+        >
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }

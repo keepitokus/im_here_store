@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { isDemoMode } from "@/lib/env";
-import { SiteNav } from "@/components/site-nav";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteNav } from "./SiteNav";
 
 export function SiteHeader({
   accountLabel = "Кабинет",
@@ -20,7 +20,7 @@ export function SiteHeader({
           Демо-режим: доступны тестовые примеры книг и пробная оплата без реального списания.
         </div>
       )}
-      <header className="sticky top-0 z-40 border-b border-[#DFD2C0] bg-[#F7F2E9]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 min-h-[var(--site-header-height)] border-b border-[#DFD2C0] bg-[#F7F2E9]/95 backdrop-blur-md">
         <SiteNav accountLabel={accountLabel} />
       </header>
     </>
