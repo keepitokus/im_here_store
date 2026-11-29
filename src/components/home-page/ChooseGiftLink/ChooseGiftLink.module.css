@@ -1,0 +1,6 @@
+@reference "tailwindcss";
+
+.link {
+  @apply inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#F7F2E9] px-8 text-base font-medium text-[#1F3042];
+  @apply hover:bg-white sm:w-auto;
+}

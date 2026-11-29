@@ -1,0 +1,26 @@
+@reference "tailwindcss";
+
+.shell {
+  @apply flex min-h-screen flex-col;
+}
+
+.main {
+  @apply flex-1 space-y-10 py-12 sm:py-16 lg:py-20;
+}
+
+.intro {
+  @apply max-w-3xl space-y-3;
+}
+
+.label {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-[#7A6855] sm:text-sm;
+}
+
+.title {
+  @apply text-4xl leading-tight text-[#1F3042] sm:text-5xl lg:text-6xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.description {
+  @apply text-base leading-relaxed text-[#2F3E4E] sm:text-lg;
+}
