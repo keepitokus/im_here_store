@@ -1,0 +1,18 @@
+@reference "tailwindcss";
+
+.cover {
+  @apply overflow-hidden rounded-2xl border border-[#D8C9B5];
+}
+
+.photo {
+  @apply relative aspect-video overflow-hidden bg-[#EAE0D2] sm:aspect-[16/10];
+}
+
+.image {
+  @apply object-cover;
+  object-position: 50% 44%;
+}
+
+.caption {
+  @apply px-4 py-1 text-[13px] leading-5 text-[#59323A] sm:px-6 sm:py-3 sm:text-sm;
+}
