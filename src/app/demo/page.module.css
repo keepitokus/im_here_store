@@ -1,0 +1,39 @@
+@reference "tailwindcss";
+
+.shell {
+  @apply flex min-h-screen flex-col bg-[#F7F2E9];
+}
+
+.main {
+  @apply flex-1 py-12 sm:py-16;
+}
+
+.main:has(.noScript) .interactive {
+  display: none;
+}
+
+.title {
+  @apply mb-8 text-4xl sm:text-5xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.editions {
+  @apply grid gap-4 md:grid-cols-2;
+}
+
+.edition {
+  @apply rounded-2xl border border-[#DFD2C0] bg-[#FFFDF8] p-5;
+}
+
+.editionTitle {
+  @apply text-2xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.links {
+  @apply mt-2 flex flex-wrap gap-x-6;
+}
+
+.links a {
+  @apply inline-flex min-h-11 items-center text-[#7A3E4A] underline underline-offset-4;
+}

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { PRODUCT_SLUGS, PRODUCTS_CATALOG, type ProductSlug } from "@/lib/catalog";
 import { EDITOR_COPY } from "@/lib/editor-copy";
 import { LANDINGS } from "@/lib/landing";
+import { DEMO_CHOICES, selectDemoEdition } from "@/lib/demo-choices";
 import { DEMO_SAMPLE_BOOKS } from "@/lib/demo-books";
 
 /** Чужие темы, которые не должны попадать в системный текст продукта. */
@@ -84,5 +85,20 @@ describe("тематическая чистота системных текст�
     expect(PRODUCTS_CATALOG["your-day"].initialPriceKopecks).toBe(599000);
     expect(PRODUCTS_CATALOG["first-year"].initialPriceKopecks).toBe(499000);
     expect(PRODUCTS_CATALOG["first-year"].renewalPriceKopecks).toBe(99000);
+  });
+});
+
+describe("выбор демонстрации издания", () => {
+  it("сохраняет известное издание и выбирает историю по умолчанию", () => {
+    for (const slug of PRODUCT_SLUGS) expect(selectDemoEdition(slug)).toBe(slug);
+    for (const value of [null, "", "unknown"]) expect(selectDemoEdition(value)).toBe("love-story");
+  });
+  it("сопоставляет фотографии и обложки каждому изданию", () => {
+    expect(PRODUCT_SLUGS.map((slug) => [DEMO_CHOICES[slug].photo, DEMO_SAMPLE_BOOKS[slug].coverImage])).toEqual([
+      ["/images/books/love-2-first-date.webp", "/images/books/love-1-cover.webp"],
+      ["/images/books/mom-2-childhood.webp", "/images/books/mom-1-cover.webp"],
+      ["/images/books/day-4-moments.webp", "/images/books/day-1-cover.webp"],
+      ["/images/books/baby-3-smile.webp", "/images/books/baby-1-cover.webp"],
+    ]);
   });
 });

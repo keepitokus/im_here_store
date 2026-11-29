@@ -12,7 +12,7 @@ const EXAMPLES: readonly BookExample[] = [
     tag: "Из примера «Мой первый год»",
     title: "Первая осознанная улыбка и первые шаги",
     text: "Хроника взросления малыша от 0 до 12 месяцев, которую можно дополнять весь год.",
-    href: "/demo/first-year",
+    href: "/demo?edition=first-year",
   },
   {
     img: "/images/books/day-4-moments.webp",
@@ -20,7 +20,7 @@ const EXAMPLES: readonly BookExample[] = [
     tag: "Из примера «Твой день»",
     title: "Рассветы, путешествия и слова друзей",
     text: "Праздничное издание ко дню рождения с лучшими совместными историями и тостом.",
-    href: "/demo/your-day",
+    href: "/demo?edition=your-day",
   },
   {
     img: "/images/books/mom-2-childhood.webp",
@@ -28,7 +28,7 @@ const EXAMPLES: readonly BookExample[] = [
     tag: "Из примера «Мама, спасибо»",
     title: "1 сентября, белые банты и мамина рука",
     text: "Детские воспоминания и благодарность за тепло родного дома, собранные в светлую книгу для мамы.",
-    href: "/demo/mother-thanks",
+    href: "/demo?edition=mother-thanks",
   },
 ];
 
@@ -84,7 +84,7 @@ export function BookExamples() {
                   href={card.href}
                   className={styles.link}
                 >
-                  <span>Открыть этот пример</span>
+                  <span>Узнать больше</span>
                   <ArrowRight className={styles.arrow} aria-hidden="true" />
                 </Link>
               </div>

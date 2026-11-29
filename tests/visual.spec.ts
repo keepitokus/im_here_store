@@ -137,7 +137,7 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       const reveal = page.waitForFunction(() => {
         const intro = document.querySelector("[data-hero-intro]");
         const homePage = document.querySelector("[data-home-page]");
-        const photo = document.querySelector("#home-hero-title")?.closest("section")?.querySelector("article img");
+        const photo = document.querySelector("[aria-labelledby~='home-hero-example-title'] img");
         if (!intro || !homePage || !photo) return false;
         const opacity = Number(getComputedStyle(intro).opacity);
         if (opacity <= 0 || opacity >= 1 || getComputedStyle(homePage).visibility !== "visible") return false;
@@ -146,7 +146,7 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       const [revealPhoto] = await Promise.all([reveal, hasTouch ? cover.tap() : cover.click()]);
       const photoDuringReveal = await revealPhoto.jsonValue();
       const hero = page.getByRole("region", { name: heroTitle });
-      const photo = hero.locator("article img");
+      const photo = hero.locator("[aria-labelledby~='home-hero-example-title'] img");
       await page.waitForFunction(() => document.documentElement.dataset.heroBook === "story");
       const photoAfterReveal = await photo.evaluate((image) => image.getBoundingClientRect().toJSON());
       if (JSON.stringify(photoDuringReveal) !== JSON.stringify(photoAfterReveal)) throw new Error("home page moved during reveal");
@@ -159,7 +159,7 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       const info = await hero.evaluate((section, { description, create, freeNote }) => {
         const heading = section.querySelector("h1")!.getBoundingClientRect();
         const photo = section.querySelector("img")!;
-        const example = section.querySelector("article")!.getBoundingClientRect();
+        const example = section.querySelector("[aria-labelledby~='home-hero-example-title']")!.getBoundingClientRect();
         const terms = section.querySelector("ul")!.getBoundingClientRect();
         return {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -177,18 +177,21 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       const twoColumns = !hasTouch;
       const layoutMatches = twoColumns ? info.sideBySide : info.stacked;
       if (info.overflow || !info.imageLoaded || !info.firstSection || !layoutMatches) throw new Error(JSON.stringify(info));
-      const heroLinks = twoColumns ? ["create/love-story", "demo/love-story"] : ["demo/love-story", "create/love-story"];
+      const demoLink = "demo?edition=love-story";
+      const heroLinks = twoColumns ? ["create/love-story", demoLink] : [demoLink, "create/love-story"];
       for (const href of heroLinks) {
         await page.keyboard.press("Tab");
         const focusedHref = await page.evaluate(() => document.activeElement?.getAttribute("href"));
-        if (focusedHref?.replace(/\/$/, "") !== new URL(href, baseUrl).pathname) {
+        const expected = new URL(href, baseUrl);
+        const focused = focusedHref ? new URL(focusedHref, baseUrl) : null;
+        if (focused?.pathname.replace(/\/$/, "") !== expected.pathname || focused?.search !== expected.search) {
           throw new Error(`Unexpected hero focus order at ${width}x${height}: expected ${href}`);
         }
       }
       await page.reload({ waitUntil: "networkidle" });
       if (await cover.isVisible()) throw new Error("cover returned after reload");
-      await hero.getByRole("link", { name: "Пролистать пример", exact: true }).click();
-      await page.waitForURL(/\/demo\/love-story\/?$/, { timeout: 10000 });
+      await hero.getByRole("link", { name: /Узнать больше/ }).click();
+      await page.waitForURL(/\/demo\/?\?edition=love-story$/, { timeout: 10000 });
       await page.waitForFunction(() => !document.querySelector("[data-home-page]") && document.readyState === "complete");
       await page.goBack();
       await page.waitForURL(baseUrl, { timeout: 10000 });
@@ -219,6 +222,20 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
         await page.waitForFunction(() => document.documentElement.dataset.heroBook === "story");
       }
       await page.getByRole("heading", { name: heroTitle }).waitFor({ state: "visible", timeout: 3000 });
+      if (mode === "nojs") {
+        await page.getByRole("region", { name: heroTitle }).getByRole("link", { name: /^Узнать больше/ }).click();
+        await page.waitForURL(/\/demo\/?\?edition=love-story$/);
+        const chooser = page.getByRole("main");
+        await chooser.getByRole("heading", { name: "Выберите издание", level: 1 }).waitFor();
+        if (await chooser.getByRole("link").count() !== 8) throw new Error("Demo fallback links are incomplete");
+        await chooser.getByRole("link", { name: "О подарке", exact: true }).first().click();
+        await page.waitForURL(/\/demo\/about\/love-story\/?$/);
+        await page.getByRole("main").getByRole("heading", { level: 1 }).waitFor();
+        await page.goBack();
+        await chooser.getByRole("link", { name: "Пролистать пример", exact: true }).first().click();
+        await page.waitForURL(/\/demo\/demo-book\/love-story\/?$/);
+        await page.getByRole("main").getByRole("heading", { level: 1 }).waitFor();
+      }
       results.push(`${mode}: OK`); await context.close();
     }
     const resizePage = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: "reduce" });

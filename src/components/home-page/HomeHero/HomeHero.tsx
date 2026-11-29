@@ -38,7 +38,11 @@ export function HomeHero() {
           {createBookAction}
         </div>
 
-        <article className={styles.example}>
+        <Link
+          href="/demo?edition=love-story"
+          className={styles.example}
+          aria-labelledby="home-hero-example-action home-hero-example-title"
+        >
           <div className={styles.photo}>
             <Image
               src={book.coverImage}
@@ -51,13 +55,13 @@ export function HomeHero() {
           </div>
           <div className={styles.exampleContent}>
             <p className={styles.exampleLabel}>«Наша история» · Пример книги</p>
-            <h2 className={styles.exampleTitle}>{book.content.coverTitle}</h2>
+            <h2 id="home-hero-example-title" className={styles.exampleTitle}>{book.content.coverTitle}</h2>
             <p className={styles.exampleQuote}>«{book.content.coverSubtitle}»</p>
-            <Link href="/demo/love-story" className={styles.exampleLink}>
-              Пролистать пример <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <span id="home-hero-example-action" className={styles.exampleAction}>
+              Узнать больше <ArrowRight size={16} aria-hidden="true" />
+            </span>
           </div>
-        </article>
+        </Link>
 
         <div className={styles.stackedActions}>
           {createBookAction}

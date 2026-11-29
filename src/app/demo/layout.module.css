@@ -1,0 +1,10 @@
+.scope {
+  display: contents;
+}
+
+@layer base {
+  /* Next can stream the page shell into a hidden wrapper before its scripts run. */
+  :global(body) > :global([hidden]):has(.scope .noScript) {
+    display: block !important;
+  }
+}

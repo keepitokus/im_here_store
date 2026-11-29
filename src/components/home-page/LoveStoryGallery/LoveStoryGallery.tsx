@@ -26,7 +26,7 @@ export function LoveStoryGallery() {
             Вам не нужно писать длинные тексты или владеть дизайном —
             достаточно выбрать повод и ответить на бережные вопросы.
           </p>
-          <Link href="/demo/love-story" className={styles.link}>
+          <Link href="/demo/demo-book/love-story" className={styles.link}>
             <span>
               <span className={styles.linkTitle}>Пролистать пример «Наша&nbsp;история»</span>
               <span className={styles.linkMeta}>8 разворотов</span>
