@@ -8,8 +8,18 @@ import styles from "./HomeHero.module.css";
 
 const book = DEMO_SAMPLE_BOOKS["love-story"];
 const price = formatRublesFromKopecks(PRODUCTS_CATALOG["love-story"].initialPriceKopecks);
+const description = "Соберите ваши фотографии и воспоминания в цифровую книгу о вашей истории любви. Подарите её по приватной ссылке или QR-коду.";
 
 export function HomeHero() {
+  const createBookAction = (
+    <>
+      <Link href="/create/love-story" className={styles.createLink} data-home-hero-create>
+        Создать книгу <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+      <p className={styles.freeNote}>Черновик и предпросмотр бесплатны</p>
+    </>
+  );
+
   return (
     <section className={styles.root} aria-labelledby="home-hero-title">
       <div className={"layout-container " + styles.layout}>
@@ -21,17 +31,11 @@ export function HomeHero() {
           <h1 id="home-hero-title" tabIndex={-1} className={styles.heading}>
             Есть истории, которые хочется подарить
           </h1>
-          <p className={styles.description}>
-            Соберите ваши фотографии и воспоминания в цифровую книгу о вашей истории любви.
-            Подарите её по приватной ссылке или QR-коду.
-          </p>
+          <p className={styles.desktopDescription}>{description}</p>
         </div>
 
-        <div className={styles.actions}>
-          <Link href="/create/love-story" className={styles.createLink}>
-            Создать книгу <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <p className={styles.freeNote}>Черновик и предпросмотр бесплатны</p>
+        <div className={styles.desktopActions}>
+          {createBookAction}
         </div>
 
         <article className={styles.example}>
@@ -42,7 +46,7 @@ export function HomeHero() {
               fill
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 1440px) 550px, (min-width: 1240px) and (hover: hover) and (pointer: fine) 550px, (min-width: 1024px) and (hover: hover) and (pointer: fine) 45vw, (min-width: 900px) and (min-height: 600px) and (orientation: landscape) and (pointer: coarse) 45vw, (min-width: 640px) and (min-height: 600px) 640px, (height < 600px) and (orientation: landscape) and (pointer: coarse) 480px, 100vw"
+              sizes="(min-width: 1440px) and (not (pointer: coarse)) 550px, (min-width: 1240px) and (hover: hover) and (pointer: fine) 550px, (min-width: 1024px) and (hover: hover) and (pointer: fine) 45vw, (min-width: 640px) and (min-height: 600px) 640px, (height < 600px) and (orientation: landscape) and (pointer: coarse) 480px, 100vw"
             />
           </div>
           <div className={styles.exampleContent}>
@@ -54,6 +58,12 @@ export function HomeHero() {
             </Link>
           </div>
         </article>
+
+        <div className={styles.stackedActions}>
+          {createBookAction}
+        </div>
+
+        <p className={styles.stackedDescription}>{description}</p>
 
         <ul className={styles.terms}>
           <li><strong>От {price} за готовое издание</strong></li>

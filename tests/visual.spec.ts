@@ -152,25 +152,33 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       if (JSON.stringify(photoDuringReveal) !== JSON.stringify(photoAfterReveal)) throw new Error("home page moved during reveal");
       await photo.evaluate((image) => (image as HTMLImageElement).decode());
       await page.waitForFunction(() => document.activeElement?.id === "home-hero-title");
-      const info = await hero.evaluate((section) => {
-        const heading = section.querySelector("h1")!;
+      const description = await hero.getByText(/^Соберите ваши фотографии/).filter({ visible: true }).boundingBox();
+      const create = await hero.getByRole("link", { name: "Создать книгу", exact: true }).boundingBox();
+      const freeNote = await hero.getByText("Черновик и предпросмотр бесплатны", { exact: true }).filter({ visible: true }).boundingBox();
+      if (!description || !create || !freeNote) throw new Error("Hero description or action is missing");
+      const info = await hero.evaluate((section, { description, create, freeNote }) => {
+        const heading = section.querySelector("h1")!.getBoundingClientRect();
         const photo = section.querySelector("img")!;
-        const description = heading.nextElementSibling!.getBoundingClientRect();
         const example = section.querySelector("article")!.getBoundingClientRect();
-        const create = section.querySelector('a[href$="/create/love-story"], a[href$="/create/love-story/"]')!.getBoundingClientRect();
+        const terms = section.querySelector("ul")!.getBoundingClientRect();
         return {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
           imageLoaded: photo.complete && photo.naturalWidth > 0,
           firstSection: section.getBoundingClientRect().top === section.parentElement!.getBoundingClientRect().top,
-          stacked: description.bottom < create.top && create.bottom < example.top,
-          sideBySide: example.left > heading.getBoundingClientRect().right && create.right < example.left,
+          stacked: example.top - heading.bottom >= 20
+            && create.y - example.bottom >= 20
+            && freeNote.y > create.y + create.height
+            && description.y - (freeNote.y + freeNote.height) >= 20
+            && terms.top > description.y + description.height,
+          sideBySide: example.left > heading.right && create.x + create.width < example.left
+            && description.y > heading.bottom && create.y > description.y + description.height,
         };
-      });
-      const landscapeTablet = width >= 900 && height >= 600 && width > height;
-      const twoColumns = !hasTouch || width >= 1440 || landscapeTablet;
+      }, { description, create, freeNote });
+      const twoColumns = !hasTouch;
       const layoutMatches = twoColumns ? info.sideBySide : info.stacked;
       if (info.overflow || !info.imageLoaded || !info.firstSection || !layoutMatches) throw new Error(JSON.stringify(info));
-      for (const href of ["create/love-story", "demo/love-story"]) {
+      const heroLinks = twoColumns ? ["create/love-story", "demo/love-story"] : ["demo/love-story", "create/love-story"];
+      for (const href of heroLinks) {
         await page.keyboard.press("Tab");
         const focusedHref = await page.evaluate(() => document.activeElement?.getAttribute("href"));
         if (focusedHref?.replace(/\/$/, "") !== new URL(href, baseUrl).pathname) {
@@ -213,6 +221,19 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       await page.getByRole("heading", { name: heroTitle }).waitFor({ state: "visible", timeout: 3000 });
       results.push(`${mode}: OK`); await context.close();
     }
+    const resizePage = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: "reduce" });
+    await resizePage.goto(baseUrl, { waitUntil: "networkidle" });
+    const createLink = resizePage.getByRole("region", { name: heroTitle }).getByRole("link", { name: "Создать книгу", exact: true });
+    await createLink.focus();
+    for (const width of [1023, 1024]) {
+      await resizePage.setViewportSize({ width, height: 768 });
+      await resizePage.waitForFunction(() => {
+        const link = document.activeElement;
+        return link instanceof HTMLAnchorElement && link.hasAttribute("data-home-hero-create") && link.getClientRects().length > 0;
+      }, undefined, { timeout: 3000 });
+    }
+    await resizePage.close();
+    results.push("create link keeps focus across the layout breakpoint: OK");
     results.push(...await checkHomeAnchors(browser, baseUrl));
     const idlePage = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
     await idlePage.route("**/_next/static/**/*.js", (route) => route.abort());
