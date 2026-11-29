@@ -8,6 +8,7 @@ import { DEMO_SAMPLE_BOOKS } from "@/lib/demo-books";
 import { LANDINGS, SHOW_MOTHERS_DAY_BANNER } from "@/lib/landing";
 import { formatRublesFromKopecks } from "@/lib/utils";
 import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
+import { GiftAboutCover } from "./GiftAboutCover/GiftAboutCover";
 
 export function generateStaticParams() {
   return PRODUCT_SLUGS.map((slug) => ({ slug }));
@@ -75,124 +76,37 @@ export default async function GiftProductPage({
                 {page.lead}
               </p>
 
-              <div className="flex flex-wrap items-baseline gap-4 pt-1">
-                <span className="font-serif text-4xl font-semibold text-[#1F3042]">
-                  {price}
-                </span>
-                <span className="text-sm text-[#3E4C5C]">
-                  {product.allowsRenewalInMvp
-                    ? "12 месяцев размещения · далее 990 ₽/год по желанию (без автосписаний)"
-                    : "12 месяцев доступа по ссылке · скачивание архива включено"}
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3.5 pt-2 sm:flex-row sm:items-center">
+              <div className="flex items-center justify-between gap-3 pt-2">
                 <Link
                   href={`/create/${product.slug}`}
-                  className={`inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-7 text-base font-medium text-[#F7F2E9] shadow-xs ${page.accent}`}
+                  className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-base font-medium text-[#F7F2E9] shadow-xs sm:px-7 ${page.accent}`}
                 >
-                  <span>{page.cta}</span>
+                  <span>Создать книгу</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  href={`/demo/demo-book/${product.slug}`}
-                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#1F3042] bg-[#FFFDF8] px-6 text-base font-medium text-[#1F3042] hover:bg-[#F7F2E9]"
-                >
-                  <BookOpen className="h-4 w-4" />
-                  <span>Посмотреть пример</span>
-                </Link>
+                <div className="flex shrink-0 flex-col items-center">
+                  <span className="text-sm text-[#3E4C5C]">Цена издания</span>
+                  <span className="whitespace-nowrap font-serif text-3xl font-semibold text-[#1F3042] sm:text-4xl">
+                    {price}
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Правая колонка Hero: Обложка книги с чистой фотографией и бумажным титулом под ней */}
             <div className="lg:col-span-6">
-              <div className="paper-shadow overflow-hidden rounded-3xl border border-[#D8CBB8] bg-[#FFFDF8]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE0D2]">
-                  <Image
-                    src={sample.coverImage}
-                    alt={sample.coverImageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 580px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-6 sm:p-7 space-y-3 bg-[#FFFDF8]">
-                  <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-[#7A6855]">
-                    Обложка демонстрационного издания
-                  </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-[#1F3042]">
-                    {sample.content.coverTitle}
-                  </h2>
-                  <p className="text-base text-[#2F3E4E]">
-                    {sample.content.coverSubtitle}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE0D2] pt-3 text-sm text-[#4E5D6C]">
-                    <span>{sample.characterSummary}</span>
-                    <Link
-                      href={`/demo/demo-book/${product.slug}`}
-                      className="font-medium text-[#1F3042] underline decoration-[#B99273] underline-offset-4"
-                    >
-                      Листать все 8 разворотов →
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              <GiftAboutCover
+                image={sample.coverImage}
+                alt={sample.coverImageAlt}
+                title={sample.content.coverTitle}
+              />
             </div>
           </div>
         </section>
 
-        {/* 2. ШЕСТЬ КАДРОВ ИСТОРИИ */}
-        <section className="py-14 sm:py-20">
-          <div className="layout-container space-y-8">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div className="space-y-2">
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#7A6855]">
-                  Визуальная история внутри книги {product.title}
-                </p>
-                <h2 className="font-serif text-3xl text-[#1F3042] sm:text-4xl lg:text-[42px]">
-                  Как раскрываются ваши фотографии на страницах
-                </h2>
-              </div>
-              <p className="text-sm text-[#4E5D6C] max-w-md">
-                {sample.disclaimer}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {sample.photos.map((photo, idx) => (
-                <figure
-                  key={photo.id}
-                  className="paper-shadow group overflow-hidden rounded-3xl border border-[#D8CBB8] bg-[#FFFDF8] flex flex-col justify-between"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE0D2]">
-                    <Image
-                      src={photo.dataUrl}
-                      alt={photo.altText}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <figcaption className="p-5 space-y-1.5">
-                    <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7A6855] block">
-                      Глава 0{idx + 1} · {photo.roleLabel}
-                    </span>
-                    <p className="font-serif text-xl font-medium text-[#1F3042] leading-snug">
-                      {photo.caption}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. ЧТО БУДЕТ ВНУТРИ И ПРИМЕРЫ РАЗВОРОТОВ */}
-        <section className="border-y border-[#DFD2C0] bg-[#EFE7DA]/65 py-14 sm:py-20">
+        {/* 2. ЧТО БУДЕТ ВНУТРИ И ПРИМЕРЫ РАЗВОРОТОВ */}
+        <section className="border-b border-[#DFD2C0] bg-[#EFE7DA]/65 py-14 sm:py-20">
           <div className="layout-container grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5 space-y-5">
+            <div className="flex flex-col gap-5 lg:col-span-5">
               <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#7A6855]">
                 Структура издания
               </p>
@@ -210,6 +124,15 @@ export default async function GiftProductPage({
                   </li>
                 ))}
               </ul>
+              <div className="mt-auto pt-2">
+                <Link
+                  href={`/demo/demo-book/${product.slug}`}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#1F3042] bg-[#FFFDF8] px-6 text-base font-medium text-[#1F3042] hover:bg-[#F7F2E9] sm:w-auto"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  <span>Посмотреть пример</span>
+                </Link>
+              </div>
             </div>
 
             <div className="lg:col-span-7 space-y-4">
@@ -251,7 +174,7 @@ export default async function GiftProductPage({
           </div>
         </section>
 
-        {/* 4. FAQ И ФИНАЛЬНЫЙ ПРИЗЫВ */}
+        {/* 3. FAQ И ФИНАЛЬНЫЙ ПРИЗЫВ */}
         <section className="py-14 sm:py-20">
           <div className="layout-container">
             <div className="mx-auto max-w-4xl space-y-8">
