@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
-import styles from "./site-nav.module.css";
+import styles from "./SiteNav.module.css";
 
 const LINKS = [
   { href: "/catalog", label: "Подарки" },
@@ -100,7 +100,7 @@ export function SiteNav({ accountLabel }: { accountLabel: string }) {
   }
 
   return (
-    <div className="layout-container relative flex min-h-[68px] xl:grid xl:min-h-[80px] xl:grid-cols-[auto_1fr_auto] items-center justify-between gap-3 xl:gap-8 py-2.5">
+    <div className="layout-container flex xl:grid xl:grid-cols-[auto_1fr_auto] items-center justify-between gap-3 xl:gap-8 py-2.5">
       {/* Зона 1: Brand (слева) */}
       <div className="flex shrink-0 items-center">
         <Link
@@ -163,7 +163,7 @@ export function SiteNav({ accountLabel }: { accountLabel: string }) {
         <>
           <div
             aria-hidden="true"
-            className="fixed inset-0 top-[66px] z-40 bg-[#1F3042]/35 backdrop-blur-[2px] xl:hidden"
+            className={styles.backdrop + " z-40 bg-[#1F3042]/35 backdrop-blur-[2px] xl:hidden"}
             onClick={closeDrawer}
           />
           <div
@@ -172,7 +172,7 @@ export function SiteNav({ accountLabel }: { accountLabel: string }) {
             role="dialog"
             aria-modal="true"
             aria-label="Навигационное меню"
-            className={styles.drawer + " absolute inset-x-0 top-full z-50 border-b border-[#D8CBB8] bg-[#FFFDF8] shadow-xl xl:hidden"}
+            className={styles.drawer + " z-50 border-b border-[#D8CBB8] bg-[#FFFDF8] shadow-xl xl:hidden"}
           >
             <div className="layout-container py-5 space-y-4">
               <div className="flex flex-col divide-y divide-[#EAE0D2]">

@@ -1,0 +1,16 @@
+.backdrop,
+.drawer {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 1px);
+}
+
+.backdrop {
+  height: 100dvh;
+}
+
+.drawer {
+  max-height: calc(100dvh - var(--drawer-top, 68px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}

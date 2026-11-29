@@ -272,8 +272,7 @@ async function checkHomeAnchors(browser: Browser, baseUrl: string) {
           const section = document.getElementById(id);
           const header = document.querySelector("header");
           if (!section || !header || document.documentElement.dataset.heroBook !== "story") return false;
-          const top = section.getBoundingClientRect().top;
-          return top >= header.getBoundingClientRect().bottom && top <= innerHeight / 2;
+          return Math.abs(section.getBoundingClientRect().top - header.getBoundingClientRect().bottom) <= 1;
         }, target, { timeout: 5000 });
         await page.close();
       }
