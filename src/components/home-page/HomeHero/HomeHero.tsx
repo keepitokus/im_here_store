@@ -16,7 +16,11 @@ export function HomeHero() {
       <Link href="/create/love-story" className={styles.createLink} data-home-hero-create>
         Создать книгу <ArrowRight size={16} aria-hidden="true" />
       </Link>
-      <p className={styles.freeNote}>Черновик и предпросмотр бесплатны</p>
+      <p className={styles.freeNote}>
+        Черновик и предпросмотр бесплатны.{" "}
+        <br />
+        Оплата только при публикации
+      </p>
     </>
   );
 

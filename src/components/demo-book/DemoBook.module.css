@@ -1,0 +1,352 @@
+@reference "tailwindcss";
+
+.coverSpread {
+  @apply grid min-h-[540px] grid-cols-1 lg:grid-cols-12;
+}
+
+.coverPhoto {
+  @apply relative min-h-[340px] lg:col-span-7 lg:min-h-[540px];
+}
+
+.image {
+  @apply object-cover;
+}
+
+.coverGradient {
+  @apply absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-black/20;
+}
+
+.coverCaption {
+  @apply absolute bottom-4 left-4 rounded-full bg-black/55 px-3.5 py-1 text-[13px] text-[#FFFDF8] backdrop-blur-xs;
+}
+
+.coverPanel,
+.finalePanel {
+  @apply flex flex-col p-7 sm:p-12 lg:col-span-5;
+}
+
+.coverPanel {
+  @apply gap-5 lg:justify-center lg:gap-6;
+}
+
+.finalePanel {
+  @apply justify-between;
+}
+
+.coverKicker {
+  @apply text-[13px] uppercase tracking-[0.22em] text-[#7A6855];
+}
+
+.coverText {
+  @apply space-y-4;
+}
+
+.coverTitle {
+  @apply text-4xl leading-[0.96] text-[#1F3042] sm:text-6xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.coverSubtitle {
+  @apply text-base leading-relaxed text-[#2F3E4E] sm:text-lg;
+}
+
+.coverDedication {
+  @apply border-t border-[#D8CBB8] pt-4 text-base italic text-[#5C5349];
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.openingSpread {
+  @apply grid min-h-[540px] grid-cols-1 bg-[#FFFDF8] lg:grid-cols-12;
+}
+
+.openingText {
+  @apply flex flex-col justify-between p-7 sm:p-12 lg:col-span-7;
+}
+
+.spreadKicker {
+  @apply text-xs uppercase tracking-[0.22em] text-[#8A7563];
+}
+
+.openingQuote {
+  @apply my-6 space-y-5;
+}
+
+.quoteText {
+  @apply text-2xl leading-relaxed text-[#1F3042] sm:text-4xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.quoteAttribution {
+  @apply text-xs uppercase tracking-[0.18em] text-[#8A7563];
+}
+
+.note {
+  @apply text-xs text-[#6E6256];
+}
+
+.openingPanel {
+  @apply flex flex-col justify-center p-6 sm:p-10 lg:col-span-5;
+}
+
+.openingCard {
+  @apply overflow-hidden rounded-2xl border border-[#DED0BE] bg-[#FFFDF8] shadow-md;
+}
+
+.framedPhoto {
+  @apply relative aspect-[4/3] w-full;
+}
+
+.photoCaption {
+  @apply p-4;
+}
+
+.captionKicker {
+  @apply text-[13px] uppercase tracking-[0.18em] text-[#8A7563] block;
+}
+
+.captionTitle {
+  @apply mt-1 text-base text-[#1F3042];
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.panorama {
+  @apply relative min-h-[540px] w-full overflow-hidden bg-[#1F3042];
+}
+
+.panoramaGradient {
+  @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent;
+}
+
+.panoramaCaption {
+  @apply absolute inset-x-0 bottom-0 p-7 text-3xl text-[#FFFDF8] sm:p-12 sm:text-5xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.storySpread {
+  @apply grid min-h-[540px] grid-cols-1 bg-[#FFFDF8] lg:grid-cols-12;
+}
+
+.storyPhoto {
+  @apply relative min-h-[320px] lg:col-span-6 lg:min-h-[540px];
+}
+
+.storyPanel {
+  @apply flex flex-col justify-between p-7 sm:p-12 lg:col-span-6;
+}
+
+.storyBody {
+  @apply space-y-4;
+}
+
+.spreadTitle {
+  @apply text-3xl text-[#1F3042] sm:text-4xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.storyText {
+  @apply text-base leading-relaxed text-[#2F3E4E];
+}
+
+.secondaryStory {
+  @apply rounded-2xl p-5;
+}
+
+.secondaryTitle {
+  @apply text-xl font-medium text-[#1F3042];
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.secondaryText {
+  @apply mt-1.5 text-sm leading-relaxed text-[#2F3E4E];
+}
+
+.storyCaption {
+  @apply mt-6 border-t border-[#EAE0D2] pt-4 text-xs italic text-[#7A6855];
+}
+
+.collage {
+  @apply space-y-6 bg-[#FBF8F1] p-4 sm:p-10;
+}
+
+.collageHeader {
+  @apply flex flex-wrap items-end justify-between gap-2 border-b border-[#E5D9C8] pb-4;
+}
+
+.collageKicker {
+  @apply text-xs uppercase tracking-[0.2em] text-[#8A7563];
+}
+
+.photoGrid {
+  @apply grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3;
+}
+
+.photoCard {
+  @apply overflow-hidden rounded-2xl border border-[#DFD2C0] bg-[#FFFDF8] shadow-xs;
+}
+
+.galleryFrame {
+  @apply relative aspect-[4/3] w-full overflow-hidden;
+}
+
+.galleryImage {
+  @apply object-cover transition-transform duration-500;
+}
+
+.galleryCaption {
+  @apply p-2.5 text-xs leading-snug text-[#2F3E4E] sm:p-3.5;
+}
+
+.letter {
+  @apply grid min-h-[540px] grid-cols-1 lg:grid-cols-12 p-6 sm:p-10 gap-8 items-center;
+}
+
+.letterPhotoColumn {
+  @apply lg:col-span-5;
+}
+
+.letterCard {
+  @apply overflow-hidden rounded-2xl border-2 border-[#FFFDF8] bg-[#FFFDF8] shadow-lg;
+}
+
+.letterCaption {
+  @apply p-4 text-xs text-[#5C5349];
+}
+
+.letterPaper {
+  @apply rounded-2xl border border-[#E2D5C3] bg-[#FFFDF8] p-7 sm:p-11 lg:col-span-7 space-y-5;
+}
+
+.letterHeading {
+  @apply flex items-center border-b border-[#EAE0D2] pb-3 text-xs uppercase tracking-[0.18em] text-[#8A7563];
+}
+
+.letterHeadingLabel {
+  @apply inline-flex items-center gap-1.5;
+}
+
+.letterIcon {
+  @apply h-4 w-4 text-[#B99273];
+}
+
+.letterText {
+  @apply text-xl leading-relaxed text-[#1F3042] sm:text-2xl whitespace-pre-line;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.letterFooter {
+  @apply flex items-center justify-between pt-4 border-t border-[#EAE0D2];
+}
+
+.finaleGradient {
+  @apply absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent;
+}
+
+.finaleCaption {
+  @apply absolute bottom-5 left-5 right-5 text-[#FFFDF8];
+}
+
+.finaleKicker {
+  @apply text-[13px] uppercase tracking-[0.2em] text-[#EAE0D2];
+}
+
+.finalePhotoTitle {
+  @apply mt-1 text-2xl sm:text-3xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.finaleMeta {
+  @apply space-y-3;
+}
+
+.finaleBadge {
+  @apply inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#7A6855];
+}
+
+.finaleIcon {
+  @apply h-3.5 w-3.5;
+}
+
+.finaleBody {
+  @apply my-6 space-y-4;
+}
+
+.finaleTitle {
+  @apply text-3xl leading-tight text-[#1F3042] sm:text-4xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.finaleDescription {
+  @apply text-sm leading-relaxed text-[#2F3E4E];
+}
+
+.finaleAction {
+  @apply space-y-2 pt-2;
+}
+
+.finaleButton {
+  @apply inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-medium text-[#FFFDF8] shadow-sm;
+}
+
+.disclaimer {
+  @apply text-[13px] text-[#6E6256];
+}
+
+.header {
+  @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-1;
+}
+
+.headerLabel {
+  @apply text-xs sm:text-sm uppercase tracking-[0.16em] text-[#7A6855];
+}
+
+.heading {
+  @apply mt-1 text-2xl text-[#1F3042] sm:text-4xl;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.aboutLink {
+  @apply inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-[#1F3042]/30 px-3 text-sm font-medium text-[#1F3042] hover:bg-[#EFE7DA] sm:px-4;
+}
+
+.otherEditions {
+  @apply mt-8 border-t border-[#DFD2C0] pt-6;
+}
+
+.otherEditionsTitle {
+  @apply text-2xl text-[#1F3042];
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.editionLinks {
+  @apply mt-3 flex flex-wrap gap-2 text-sm;
+}
+
+.container {
+  @apply py-8 sm:py-12;
+}
+
+.page {
+  @apply min-h-screen flex flex-col bg-[#F7F2E9];
+}
+
+.main {
+  @apply flex-1;
+}
+
+.spreads {
+  @apply grid gap-8 mt-6;
+}
+
+.spread {
+  @apply min-w-0 overflow-hidden rounded-3xl border border-[#DFD2C0] bg-[#FFFDF8];
+}
+
+.editionLink {
+  @apply inline-flex min-h-11 items-center rounded-full border border-[#DFD2C0] bg-[#FFFDF8] px-4 font-medium text-[#1F3042] transition-colors hover:bg-[#EFE7DA];
+}
+
+@media (hover: hover) {
+  .photoCard:hover .galleryImage {
+    @apply scale-105;
+  }
+}

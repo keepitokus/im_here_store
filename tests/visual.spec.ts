@@ -5,7 +5,10 @@
  * - Bounding-box проверка шапки (отсутствие пересечений, однострочность ссылок, tap target >=44px)
  * - Снятие финальных скриншотов в /opt/cursor/artifacts/screenshots/final_after/
  */
-import { chromium, webkit, type Browser } from "playwright-core";
+import assert from "node:assert/strict";
+import { chromium, webkit, type Browser, type Locator, type Page } from "playwright-core";
+import { PRODUCT_SLUGS, PRODUCTS_CATALOG, type ProductSlug } from "../src/lib/catalog";
+import { LANDINGS } from "../src/lib/landing";
 
 export async function runVisualAndSmokeAudit(baseUrl = "http://127.0.0.1:43123") {
   const VIEWPORTS = [
@@ -103,6 +106,70 @@ export async function runVisualAndSmokeAudit(baseUrl = "http://127.0.0.1:43123")
   return results;
 }
 
+function storefrontUrl(baseUrl: string, path: string) {
+  const url = new URL(path, baseUrl);
+  if (new URL(baseUrl).pathname === "/im_here_store/") url.pathname += "/";
+  return url;
+}
+
+async function assertKeyboardFocus(link: Locator) {
+  assert.ok(await link.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return element.matches(":focus-visible") && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+  }), `Expected visible keyboard focus on ${await link.getAttribute("href")}`);
+}
+
+async function checkDemoChoices(page: Page, baseUrl: string, slug: ProductSlug, navigate: boolean) {
+  const main = page.getByRole("main");
+  const title = PRODUCTS_CATALOG[slug].title;
+  await main.getByRole("heading", { level: 1, name: title, exact: true }).waitFor();
+  const cards = main.getByRole("link");
+  const demo = cards.nth(0);
+  const about = cards.nth(1);
+  const urls = ["demo-book", "about"].map((route) => storefrontUrl(baseUrl, `demo/${route}/${slug}`));
+  assert.equal(await cards.count(), 2);
+  assert.deepEqual(await main.getByRole("heading", { level: 2 }).allTextContents(), ["Демонстрация книги", "О подарке"]);
+  assert.equal(await demo.getAttribute("aria-label"), "Пролистать пример");
+  assert.equal(await about.getAttribute("aria-label"), "Подробнее о подарке");
+  for (const [index, url] of urls.entries()) {
+    const card = cards.nth(index);
+    assert.equal(await card.getAttribute("href"), url.pathname);
+    await card.locator("img").scrollIntoViewIfNeeded();
+    await card.locator("img").evaluate((image) => (image as HTMLImageElement).decode());
+  }
+  const first = await demo.boundingBox();
+  const second = await about.boundingBox();
+  assert.ok(first && second);
+  if (page.viewportSize()!.width === 390) assert.ok(first.y + first.height <= second.y);
+  else assert.ok(first.x + first.width <= second.x && Math.abs(first.y - second.y) <= 1);
+  if (!navigate) return;
+
+  for (let tabs = 0; tabs < 30 && !await demo.evaluate((el) => el === document.activeElement); tabs++) {
+    await page.keyboard.press("Tab");
+    assert.ok(!await about.evaluate((el) => el === document.activeElement), "About received focus before the demo");
+  }
+  await assertKeyboardFocus(demo);
+  await page.keyboard.press("Tab");
+  await assertKeyboardFocus(about);
+  await page.keyboard.press("Shift+Tab");
+  await assertKeyboardFocus(demo);
+  const chooserUrl = page.url();
+  for (const [index, url] of urls.entries()) {
+    if (index === 1) {
+      await demo.focus();
+      await page.keyboard.press("Tab");
+      await assertKeyboardFocus(about);
+    }
+    await page.keyboard.press("Enter");
+    await page.waitForURL(url.href);
+    const destinationHeading = index === 0 ? title : LANDINGS[slug].hero;
+    await main.getByRole("heading", { level: 1, name: destinationHeading, exact: true }).waitFor();
+    await page.goBack();
+    await page.waitForURL(chooserUrl);
+    await demo.waitFor();
+  }
+}
+
 export async function runHeroAudit(baseUrl: string, executablePath: string) {
   const browser = await chromium.launch({ executablePath, headless: true });
   const results: string[] = [];
@@ -154,7 +221,12 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       await page.waitForFunction(() => document.activeElement?.id === "home-hero-title");
       const description = await hero.getByText(/^Соберите ваши фотографии/).filter({ visible: true }).boundingBox();
       const create = await hero.getByRole("link", { name: "Создать книгу", exact: true }).boundingBox();
-      const freeNote = await hero.getByText("Черновик и предпросмотр бесплатны", { exact: true }).filter({ visible: true }).boundingBox();
+      const note = hero.getByText("Черновик и предпросмотр бесплатны. Оплата только при публикации", { exact: true }).filter({ visible: true });
+      assert.equal(await note.count(), 1);
+      assert.ok(await note.evaluate((el) => el.querySelector("br") && el.previousElementSibling?.matches("[data-home-hero-create]") &&
+        el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight));
+      await hero.getByText("От 4 990 ₽ за готовое издание", { exact: true }).waitFor();
+      const freeNote = await note.boundingBox();
       if (!description || !create || !freeNote) throw new Error("Hero description or action is missing");
       const info = await hero.evaluate((section, { description, create, freeNote }) => {
         const heading = section.querySelector("h1")!.getBoundingClientRect();
@@ -171,6 +243,8 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
             && description.y - (freeNote.y + freeNote.height) >= 20
             && terms.top > description.y + description.height,
           sideBySide: example.left > heading.right && create.x + create.width < example.left
+            && freeNote.x >= create.x + create.width && freeNote.x + freeNote.width <= example.left
+            && freeNote.y + freeNote.height <= terms.top
             && description.y > heading.bottom && create.y > description.y + description.height,
         };
       }, { description, create, freeNote });
@@ -191,15 +265,35 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
       await page.reload({ waitUntil: "networkidle" });
       if (await cover.isVisible()) throw new Error("cover returned after reload");
       await hero.getByRole("link", { name: /Узнать больше/ }).click();
-      await page.waitForURL(/\/demo\/?\?edition=love-story$/, { timeout: 10000 });
+      await page.waitForURL(storefrontUrl(baseUrl, demoLink).href);
       await page.waitForFunction(() => !document.querySelector("[data-home-page]") && document.readyState === "complete");
+      if (width === 390 || (width === 1440 && !hasTouch)) {
+        await checkDemoChoices(page, baseUrl, "love-story", true);
+        const direct = await context.newPage();
+        for (const slug of PRODUCT_SLUGS.filter((slug) => slug !== "love-story")) {
+          await direct.goto(storefrontUrl(baseUrl, `demo?edition=${slug}`).href);
+          await checkDemoChoices(direct, baseUrl, slug, true);
+        }
+        for (const query of ["?edition=unknown", "", "?edition="]) {
+          await direct.goto(storefrontUrl(baseUrl, "demo" + query).href);
+          await checkDemoChoices(direct, baseUrl, "love-story", query === "?edition=unknown");
+        }
+        await direct.close();
+        results.push(`${width}x${height}: четыре издания, три запасных входа, порядок карточек, фокус и переходы OK`);
+      }
       await page.goBack();
       await page.waitForURL(baseUrl, { timeout: 10000 });
       await hero.waitFor({ state: "visible" });
       if (await cover.isVisible()) throw new Error("cover returned after demo");
+      const apiRequests: string[] = [];
+      page.on("request", (request) => {
+        if (new URL(request.url()).pathname.split("/").includes("api")) apiRequests.push(request.url());
+      });
       await hero.getByRole("link", { name: "Создать книгу", exact: true }).click();
-      await page.waitForURL(/\/create\/love-story\/?$/, { timeout: 10000 });
-      await page.waitForFunction(() => !document.querySelector("[data-home-page]") && document.readyState === "complete");
+      await page.waitForURL(storefrontUrl(baseUrl, "create/love-story").href);
+      await page.getByRole("heading", { level: 1, name: /Наша история/ }).waitFor();
+      await page.getByText("Редактор издания · Шаг 1 из 7", { exact: true }).waitFor();
+      if (new URL(baseUrl).pathname === "/im_here_store/") assert.deepEqual(apiRequests, []);
       results.push(`${viewport.width}x${viewport.height}: touch/click, reload, demo return, editor, image, focus, layout OK`);
       await context.close();
     }
@@ -228,6 +322,13 @@ export async function runHeroAudit(baseUrl: string, executablePath: string) {
         const chooser = page.getByRole("main");
         await chooser.getByRole("heading", { name: "Выберите издание", level: 1 }).waitFor();
         if (await chooser.getByRole("link").count() !== 8) throw new Error("Demo fallback links are incomplete");
+        for (const slug of PRODUCT_SLUGS) {
+          const edition = chooser.getByRole("listitem").filter({ hasText: PRODUCTS_CATALOG[slug].title });
+          const links = edition.getByRole("link");
+          assert.deepEqual(await links.allTextContents(), ["Пролистать пример", "О подарке"]);
+          assert.equal(await links.first().getAttribute("href"), storefrontUrl(baseUrl, `demo/demo-book/${slug}`).pathname);
+          assert.equal(await links.last().getAttribute("href"), storefrontUrl(baseUrl, `demo/about/${slug}`).pathname);
+        }
         await chooser.getByRole("link", { name: "О подарке", exact: true }).first().click();
         await page.waitForURL(/\/demo\/about\/love-story\/?$/);
         await page.getByRole("main").getByRole("heading", { level: 1 }).waitFor();

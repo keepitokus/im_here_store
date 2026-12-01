@@ -33,8 +33,8 @@ export default function DemoPage() {
                 <li key={slug} className={styles.edition}>
                   <h2 className={styles.editionTitle}>{choices[slug].title}</h2>
                   <div className={styles.links}>
-                    <Link href={`/demo/about/${slug}`}>О подарке</Link>
                     <Link href={`/demo/demo-book/${slug}`}>Пролистать пример</Link>
+                    <Link href={`/demo/about/${slug}`}>О подарке</Link>
                   </div>
                 </li>
               ))}

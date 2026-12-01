@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/site-layout";
-import { CinematicDemo } from "@/components/cinematic-demo";
+import { DemoBook } from "@/components/demo-book/DemoBook";
+import styles from "@/components/demo-book/DemoBook.module.css";
 import { getProductBySlug, PRODUCT_SLUGS } from "@/lib/catalog";
 import { DEMO_SAMPLE_BOOKS } from "@/lib/demo-books";
 import { LANDINGS } from "@/lib/landing";
@@ -37,10 +38,10 @@ export default async function DemoBookPage({
   const landing = LANDINGS[product.slug];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F2E9]">
+    <div className={styles.page}>
       <SiteHeader />
-      <main className="flex-1">
-        <CinematicDemo
+      <main className={styles.main}>
+        <DemoBook
           slug={product.slug}
           title={product.title}
           price={product.initialPriceKopecks}
