@@ -12,18 +12,18 @@ export function DemoChoices({ choices }: DemoChoicesProps) {
   const choice = choices[slug];
   const cards = [
     {
-      title: "О подарке",
-      text: choice.description,
-      action: "Подробнее о подарке",
-      image: choice.photo,
-      href: `/demo/about/${slug}`,
-    },
-    {
       title: "Демонстрация книги",
       text: "Пролистайте готовую книгу. Рассмотрите фотографии, прочитайте главы и откройте письмо в конце",
       action: "Пролистать пример",
       image: choice.cover,
       href: `/demo/demo-book/${slug}`,
+    },
+    {
+      title: "О подарке",
+      text: choice.description,
+      action: "Подробнее о подарке",
+      image: choice.photo,
+      href: `/demo/about/${slug}`,
     },
   ];
   return (

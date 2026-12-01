@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import { Calendar, ChevronDown } from "lucide-react";
 import type { TimelineEventView, TimelineImage } from "@/lib/timeline-view";
@@ -44,62 +44,29 @@ export function BookTimeline({
 }: BookTimelineProps) {
   const baseId = useId().replace(/:/g, "");
   const [activeId, setActiveId] = useState<string | null>(events[0]?.id ?? null);
-  const headerRefs = useRef(new Map<string, HTMLButtonElement>());
-  const pendingAnchor = useRef<{ id: string; top: number } | null>(null);
-  const resolvedId =
-    activeId === null
-      ? null
-      : events.some((event) => event.id === activeId)
-        ? activeId
-        : (events[0]?.id ?? null);
+  const [openIds, setOpenIds] = useState(() => new Set(events.slice(0, 1).map((event) => event.id)));
+  const selected = events.find((event) => event.id === activeId) ?? events[0];
 
-  useLayoutEffect(() => {
-    const pending = pendingAnchor.current;
-    if (!pending) return;
-    pendingAnchor.current = null;
-
-    const header = headerRefs.current.get(pending.id);
-    if (!header) return;
-
-    const delta = header.getBoundingClientRect().top - pending.top;
-    if (Math.abs(delta) > 1) {
-      window.scrollBy(0, delta);
-    }
-
-    if (resolvedId !== pending.id) return;
-
-    const panel = document.getElementById(`${baseId}-panel-${pending.id}`);
-    if (!panel) return;
-
-    const headerRect = header.getBoundingClientRect();
-    const panelRect = panel.getBoundingClientRect();
-    const photoIsOnScreen = panelRect.top < window.innerHeight - 140 && panelRect.top > 60;
-    const headerIsOnScreen = headerRect.top >= 88 && headerRect.bottom <= window.innerHeight - 8;
-    if (photoIsOnScreen && headerIsOnScreen) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = Math.max(0, window.scrollY + headerRect.top - 96);
-    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
-  }, [resolvedId, baseId]);
-
-  if (events.length === 0) return null;
-
-  const selected = events.find((event) => event.id === resolvedId) ?? events[0];
+  if (!selected) return null;
 
   function toggleCompact(id: string) {
-    const header = headerRefs.current.get(id);
-    if (header) {
-      pendingAnchor.current = { id, top: header.getBoundingClientRect().top };
-    }
-    setActiveId((current) => (current === id ? null : id));
+    setOpenIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
   }
 
   return (
     <div className="book-timeline w-full min-w-0" data-wide-at={WIDE_CONTAINER_PX}>
-      <div className="book-timeline-compact px-8 py-10 sm:px-10 sm:py-12" data-layout="compact">
+      <div className="book-timeline-compact px-4 py-10 sm:px-10 sm:py-12" data-layout="compact">
         <ol className="relative ml-4 space-y-4 border-l border-[#D4C5B3] pl-5 sm:ml-5 sm:pl-6">
           {events.map((event, index) => {
-            const open = event.id === resolvedId;
+            const open = openIds.has(event.id);
             const triggerId = `${baseId}-trigger-${event.id}`;
             const panelId = `${baseId}-panel-${event.id}`;
             return (
@@ -119,10 +86,6 @@ export function BookTimeline({
                 >
                   <button
                     id={triggerId}
-                    ref={(node) => {
-                      if (node) headerRefs.current.set(event.id, node);
-                      else headerRefs.current.delete(event.id);
-                    }}
                     type="button"
                     className="timeline-trigger flex min-h-11 w-full items-start gap-3 px-4 py-3.5 text-left"
                     aria-expanded={open}
@@ -132,9 +95,9 @@ export function BookTimeline({
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7A6855]">
                         <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span className="break-words">{event.date}</span>
+                        <span className="min-w-0 wrap-anywhere">{event.date}</span>
                       </span>
-                      <span className="mt-1 block break-words font-serif text-xl leading-snug text-[#1F3042]">
+                      <span className="mt-1 block wrap-anywhere font-serif text-xl leading-snug text-[#1F3042]">
                         {event.title}
                       </span>
                     </span>
@@ -153,26 +116,22 @@ export function BookTimeline({
                     id={panelId}
                     role="region"
                     aria-labelledby={triggerId}
-                    className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
-                      open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
+                    hidden={!open}
                   >
-                    <div className="overflow-hidden">
-                      <div className="space-y-4 px-4 pb-5">
-                        <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#8A7563]">
-                          Глава 0{index + 1}
+                    <div className="space-y-4 px-4 pb-5">
+                      <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#8A7563]">
+                        Глава 0{index + 1}
+                      </p>
+                      <EventPhotos images={event.images} />
+                      {event.description ? (
+                        <p className="wrap-anywhere font-serif text-lg leading-relaxed text-[#1F3042] whitespace-pre-line">
+                          {event.description}
                         </p>
-                        <EventPhotos images={event.images} />
-                        {event.description ? (
-                          <p className="break-words font-serif text-lg leading-relaxed text-[#1F3042] whitespace-pre-line">
-                            {event.description}
-                          </p>
-                        ) : (
-                          <p className="text-sm leading-relaxed text-[#6E6256]">
-                            К этому событию пока не добавлено описание.
-                          </p>
-                        )}
-                      </div>
+                      ) : (
+                        <p className="text-sm leading-relaxed text-[#6E6256]">
+                          К этому событию пока не добавлено описание.
+                        </p>
+                      )}
                     </div>
                   </div>
                 </article>
